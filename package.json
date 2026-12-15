@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "react-dom": "19.3.1",
     "sql.js": "1.17.0",
     "vue": "3.5.47",
     "wabt": "1.0.39"
