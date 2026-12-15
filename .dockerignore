@@ -1,0 +1,5 @@
+node_modules
+covers/target
+build/out
+dist
+.git

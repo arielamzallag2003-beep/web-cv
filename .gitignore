@@ -1,0 +1,6 @@
+node_modules/
+covers/target/
+build/out/
+dist/
+.env*
+*.log

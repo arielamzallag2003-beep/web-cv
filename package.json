@@ -1,0 +1,18 @@
+{
+  "name": "web-cv",
+  "private": true,
+  "type": "module",
+  "description": "Web-CV d'Ariel Amzallag : chaque techno affichée sert à construire la page",
+  "scripts": {
+    "vendor": "node build/vendor.mjs",
+    "build": "node build/build.mjs",
+    "serve": "npx --yes serve dist -l 8080"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "sql.js": "1.17.0",
+    "vue": "3.5.47",
+    "wabt": "1.0.39"
+  }
+}

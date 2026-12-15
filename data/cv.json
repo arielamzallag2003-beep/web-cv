@@ -1,0 +1,917 @@
+{
+ "CAT": {
+  "rt": {
+   "fr": "Temps réel et moteurs",
+   "en": "Real-time & engines",
+   "c": "--c-rt",
+   "short": {
+    "fr": "Temps réel",
+    "en": "Real-time"
+   }
+  },
+  "gfx": {
+   "fr": "Graphismes et shaders",
+   "en": "Graphics & shaders",
+   "c": "--c-gfx",
+   "short": {
+    "fr": "Graphismes",
+    "en": "Graphics"
+   }
+  },
+  "dev": {
+   "fr": "Web, outils et systèmes",
+   "en": "Web, tools & systems",
+   "c": "--c-dev",
+   "short": {
+    "fr": "Web et outils",
+    "en": "Web & tools"
+   }
+  },
+  "res": {
+   "fr": "Recherche et transmission",
+   "en": "Research & teaching",
+   "c": "--c-res",
+   "short": {
+    "fr": "Recherche",
+    "en": "Research"
+   }
+  }
+ },
+ "T": {
+  "cpp": "C++",
+  "cs": "C#",
+  "c": "C",
+  "rust": "Rust",
+  "py": "Python",
+  "js": "JavaScript",
+  "asm": {
+   "fr": "Assembleur",
+   "en": "Assembly"
+  },
+  "scheme": "Scheme · Joy",
+  "hlsl": "HLSL",
+  "glsl": "GLSL",
+  "ue": "Unreal Engine 5",
+  "bp": "Blueprints",
+  "unity": "Unity",
+  "houdini": "Houdini",
+  "blender": "Blender",
+  "gh": "Grasshopper",
+  "krita": "Krita",
+  "xr": "Vuforia",
+  "audio": "Steam Audio",
+  "imgui": "ImGui",
+  "egui": "egui",
+  "llm": {
+   "fr": "LLM local",
+   "en": "Local LLM"
+  },
+  "nn": {
+   "fr": "Réseau de neurones",
+   "en": "Neural network"
+  },
+  "vue": "Vue.js",
+  "react": "React",
+  "node": "Node.js",
+  "sql": "SQL",
+  "android": "Android",
+  "mc": "MCreator",
+  "ps": "PowerShell",
+  "ci": "Git · CI/CD",
+  "bin": {
+   "fr": "Formats binaires",
+   "en": "Binary formats"
+  },
+  "zotero": "Zotero"
+ },
+ "ST": {
+  "wip": {
+   "fr": "En cours",
+   "en": "In progress"
+  },
+  "proto": {
+   "fr": "Prototype",
+   "en": "Prototype"
+  }
+ },
+ "P": [
+  {
+   "id": "gposestudio",
+   "cat": "rt",
+   "big": 1,
+   "t": "GPoseStudio",
+   "ctx": {
+    "fr": "Projet personnel",
+    "en": "Personal project"
+   },
+   "tech": [
+    "cs",
+    "hlsl",
+    "imgui",
+    "ci"
+   ],
+   "d": {
+    "fr": "Plugin qui greffe sur le rendu d'un jeu un pipeline de post-traitement temps réel : 44 passes d'effets et 617 réglages dans une interface ImGui, avec annulation, préréglages partageables et export PNG haute résolution. Environ 12 000 lignes, versions publiées, tests automatisés et audit qualité avant la 1.0.",
+    "en": "Plugin that adds a real-time post-processing pipeline to a game's renderer: 44 effect passes and 617 settings in an ImGui interface, with undo, shareable presets and high-resolution PNG export. About 12,000 lines, versioned releases, automated tests and a quality audit before 1.0."
+   }
+  },
+  {
+   "id": "prevo",
+   "cat": "rt",
+   "big": 1,
+   "t": "PrEvo",
+   "ctx": {
+    "fr": "Recherche ESGI · équipe",
+    "en": "ESGI research · team"
+   },
+   "tech": [
+    "cpp",
+    "ue",
+    "ci"
+   ],
+   "d": {
+    "fr": "Simulation d'agents sous Unreal Engine, née de la veille SIGGRAPH. Je porte le système de prédiction : un modèle du monde écrit à la main en C++, avec perception partielle et croyances qui vieillissent. L'apprentissage automatique sert seulement à équilibrer les espèces au départ. Pull requests relues à deux, CI via un hub central.",
+    "en": "Agent simulation in Unreal Engine, born from our SIGGRAPH research watch. I own the prediction system: a hand-written world model in C++, with partial perception and beliefs that age. Machine learning is only used to balance the species at start. Pull requests reviewed in pairs, CI through a central hub."
+   }
+  },
+  {
+   "id": "trame",
+   "cat": "rt",
+   "big": 1,
+   "t": "Trame",
+   "ctx": {
+    "fr": "ESGI · Réalité virtuelle et augmentée",
+    "en": "ESGI · Virtual and augmented reality"
+   },
+   "tech": [
+    "unity",
+    "cs",
+    "xr",
+    "audio",
+    "android"
+   ],
+   "url": "https://github.com/arielamzallag2003-beep/AMZALLAG_Ariel_5A_RVJV_Trame",
+   "d": {
+    "fr": "Projet Unity qui réunit son 3D spatialisé avec Steam Audio et réalité augmentée par marqueurs imprimés avec Vuforia : une scène sans RA, une scène en RA, build Android testé sur téléphone. En complément, un échiquier posé sur une vraie table en RA sans marqueur.",
+    "en": "Unity project combining spatial 3D audio with Steam Audio and printed-marker augmented reality with Vuforia: one scene without AR, one in AR, Android build tested on a phone. Plus a chessboard placed on a real table with markerless AR."
+   }
+  },
+  {
+   "id": "shore-of-ashes",
+   "cat": "rt",
+   "st": "wip",
+   "t": "The Shore of Ashes",
+   "ctx": {
+    "fr": "ESGI · Computer graphics avancées",
+    "en": "ESGI · Advanced computer graphics"
+   },
+   "tech": [
+    "unity",
+    "cs",
+    "hlsl"
+   ],
+   "d": {
+    "fr": "Bac à sable physique sur GPU : sable et eau simulés. Une version 2D suit, où matériaux et interactions se créent en jeu par programmation nodale.",
+    "en": "GPU physics sandbox: simulated sand and water. A 2D version follows, where materials and interactions are created in-game through node-based programming."
+   }
+  },
+  {
+   "id": "palimpsest",
+   "cat": "rt",
+   "t": "Palimpsest",
+   "ctx": {
+    "fr": "Jeu de parkour",
+    "en": "Parkour game"
+   },
+   "tech": [
+    "ue",
+    "bp"
+   ],
+   "d": {
+    "fr": "Jeu construit en Blueprints sous Unreal Engine 5.5. Les Data Layers font basculer le joueur entre six variantes du même monde.",
+    "en": "Game built with Blueprints in Unreal Engine 5.5. Data Layers switch the player between six variants of the same world."
+   }
+  },
+  {
+   "id": "scenemaker",
+   "cat": "rt",
+   "st": "proto",
+   "t": "SceneMaker",
+   "ctx": {
+    "fr": "Plugin d'éditeur",
+    "en": "Editor plugin"
+   },
+   "tech": [
+    "cpp",
+    "ue",
+    "llm"
+   ],
+   "d": {
+    "fr": "Plugin d'éditeur Unreal 5.7 en C++ pour piloter une scène en langage naturel grâce à un modèle de langage local (Ollama).",
+    "en": "Unreal 5.7 editor plugin in C++ to drive a scene in natural language through a local language model (Ollama)."
+   }
+  },
+  {
+   "id": "vitrine",
+   "cat": "rt",
+   "st": "wip",
+   "t": {
+    "fr": "Ville vitrine de vêtements",
+    "en": "Clothing showcase city"
+   },
+   "ctx": {
+    "fr": "Projet en équipe",
+    "en": "Team project"
+   },
+   "tech": [
+    "ue",
+    "ci"
+   ],
+   "d": {
+    "fr": "Ville sous Unreal qui sert de vitrine à des modèles de vêtements. J'ai monté le dépôt GitHub et ses règles de CI/CD, et j'accompagne l'équipe sur Git.",
+    "en": "City in Unreal used as a showcase for clothing models. I set up the GitHub repository and its CI/CD rules, and help the team with Git."
+   }
+  },
+  {
+   "id": "physique-2d",
+   "cat": "rt",
+   "t": {
+    "fr": "Physique 2D écrite à la main",
+    "en": "Hand-written 2D physics"
+   },
+   "ctx": {
+    "fr": "Exercice Unity",
+    "en": "Unity exercise"
+   },
+   "tech": [
+    "unity",
+    "cs"
+   ],
+   "d": {
+    "fr": "Particules 2D sans les outils de Unity : vecteurs, forces, masse inverse et intégration codés à la main.",
+    "en": "2D particles without Unity's helpers: vectors, forces, inverse mass and integration written by hand."
+   }
+  },
+  {
+   "id": "necroluna",
+   "cat": "gfx",
+   "t": "Necroluna",
+   "ctx": {
+    "fr": "Shader",
+    "en": "Shader"
+   },
+   "tech": [
+    "glsl"
+   ],
+   "d": {
+    "fr": "Shader GLSL à l'ambiance gothique, avec une interface WebGL2 pour en régler les paramètres en direct.",
+    "en": "Gothic-themed GLSL shader with a WebGL2 interface to tweak its parameters live."
+   }
+  },
+  {
+   "id": "surfaces",
+   "cat": "gfx",
+   "t": {
+    "fr": "Surfaces procédurales",
+    "en": "Procedural surfaces"
+   },
+   "ctx": {
+    "fr": "Visualiseur",
+    "en": "Visualizer"
+   },
+   "tech": [
+    "py",
+    "rust",
+    "egui"
+   ],
+   "d": {
+    "fr": "Visualiseur de surfaces mathématiques procédurales, écrit en Python puis porté en Rust avec egui.",
+    "en": "Visualizer for procedural mathematical surfaces, written in Python then ported to Rust with egui."
+   }
+  },
+  {
+   "id": "art-procedural",
+   "cat": "gfx",
+   "t": {
+    "fr": "Art procédural scripté",
+    "en": "Scripted procedural art"
+   },
+   "ctx": {
+    "fr": "Houdini · Grasshopper · Krita",
+    "en": "Houdini · Grasshopper · Krita"
+   },
+   "tech": [
+    "houdini",
+    "py",
+    "gh",
+    "krita"
+   ],
+   "d": {
+    "fr": "Systèmes de particules scriptés en Python sous Houdini 21, œil mécanique paramétrique sous Grasshopper, illustrations en couches générées par scripts Python dans Krita.",
+    "en": "Python-scripted particle systems in Houdini 21, a parametric mechanical eye in Grasshopper, layered illustrations generated by Python scripts in Krita."
+   }
+  },
+  {
+   "id": "mods-shaders",
+   "cat": "gfx",
+   "t": {
+    "fr": "Mods de shaders",
+    "en": "Shader mods"
+   },
+   "ctx": {
+    "fr": "Jeu en ligne",
+    "en": "Online game"
+   },
+   "tech": [
+    "bin"
+   ],
+   "d": {
+    "fr": "Shaders d'yeux émissifs avec préréglages, patch binaire des formats de matériaux et de modèles, conversion d'anciens paquets vers le format actuel.",
+    "en": "Emissive eye shaders with presets, binary patching of material and model formats, conversion of legacy packages to the current format."
+   }
+  },
+  {
+   "id": "mirra",
+   "cat": "gfx",
+   "t": {
+    "fr": "Illustration en 2.5D",
+    "en": "2.5D illustration"
+   },
+   "ctx": "Blender",
+   "tech": [
+    "blender"
+   ],
+   "d": {
+    "fr": "Mise en scène d'une illustration en 2.5D sous Blender : silhouette extraite, profondeur et lumière pour une image fixe.",
+    "en": "Staging an illustration in 2.5D in Blender: extracted silhouette, depth and lighting for a still image."
+   }
+  },
+  {
+   "id": "web-cv",
+   "cat": "dev",
+   "big": 1,
+   "t": {
+    "fr": "Ce web-CV",
+    "en": "This web CV"
+   },
+   "ctx": {
+    "fr": "Le site que vous lisez",
+    "en": "The site you are reading"
+   },
+   "tech": [
+    "js",
+    "vue",
+    "react",
+    "sql",
+    "c",
+    "cpp",
+    "asm",
+    "rust",
+    "py",
+    "node",
+    "glsl",
+    "hlsl",
+    "imgui",
+    "ci",
+    "audio",
+    "android"
+   ],
+   "d": {
+    "fr": "Chaque techno affichée y sert vraiment : grille en Vue.js branchée sur SQLite en WebAssembly, compétences en React, recherche classée par un module C, projets liés calculés en C++, graine du shader écrite en assembleur, couvertures générées en Rust, données vérifiées en Python, assemblage en Node.js, déploiement par GitHub Actions. Le bouton « Voir comment ce site est fait » les montre en place.",
+    "en": "Every technology shown is actually used: a Vue.js grid backed by SQLite in WebAssembly, skills in React, search ranked by a C module, related projects computed in C++, a shader seed hand-written in assembly, covers generated in Rust, data checked in Python, assembled with Node.js, deployed by GitHub Actions. The “See how this site is built” button shows them in place."
+   }
+  },
+  {
+   "id": "web-app",
+   "cat": "dev",
+   "t": {
+    "fr": "Application web full stack",
+    "en": "Full-stack web app"
+   },
+   "ctx": {
+    "fr": "Projet de formation",
+    "en": "Training project"
+   },
+   "tech": [
+    "vue",
+    "py",
+    "sql",
+    "js"
+   ],
+   "d": {
+    "fr": "Application de gestion avec authentification JWT, CRUD complet, base SQL et interface responsive.",
+    "en": "Management app with JWT authentication, full CRUD, a SQL database and a responsive interface."
+   }
+  },
+  {
+   "id": "projet-maths",
+   "cat": "dev",
+   "t": {
+    "fr": "Interface d'un projet de maths",
+    "en": "Math project interface"
+   },
+   "ctx": {
+    "fr": "ESGI · équipe",
+    "en": "ESGI · team"
+   },
+   "tech": [
+    "js",
+    "ue"
+   ],
+   "url": "https://github.com/arielamzallag2003-beep/projet-maths",
+   "d": {
+    "fr": "Interface HTML, CSS et JavaScript d'un projet Unreal d'équipe, branchée sur les algorithmes d'un coéquipier, et diagramme de Voronoï.",
+    "en": "HTML, CSS and JavaScript interface for a team Unreal project, wired to a teammate's algorithms, plus a Voronoi diagram."
+   }
+  },
+  {
+   "id": "nullsh",
+   "cat": "dev",
+   "st": "wip",
+   "t": "nullsh",
+   "ctx": {
+    "fr": "Terminal",
+    "en": "Terminal"
+   },
+   "tech": [
+    "asm"
+   ],
+   "d": {
+    "fr": "Terminal complet écrit en assembleur, sans aucune dépendance, pensé pour parcourir et écrire un univers de fiction.",
+    "en": "A full terminal written in assembly with zero dependencies, built to browse and write a fictional universe."
+   }
+  },
+  {
+   "id": "lambda-siege",
+   "cat": "dev",
+   "t": "Lambda Siege",
+   "ctx": {
+    "fr": "Jeu de stratégie",
+    "en": "Strategy game"
+   },
+   "tech": [
+    "scheme"
+   ],
+   "d": {
+    "fr": "Auto-battler où deux bastions écrivent eux-mêmes du code fonctionnel (Scheme et Joy) pour créer troupes, pièges et recherches, et évoluent d'une partie à l'autre.",
+    "en": "Auto-battler where two bastions write their own functional code (Scheme and Joy) to build troops, traps and research, and evolve from match to match."
+   }
+  },
+  {
+   "id": "kestrel",
+   "cat": "dev",
+   "t": "Kestrel",
+   "ctx": {
+    "fr": "Moteur d'échecs",
+    "en": "Chess engine"
+   },
+   "tech": [
+    "nn"
+   ],
+   "d": {
+    "fr": "Moteur d'échecs compatible UCI, conçu pour affronter Stockfish, avec un réseau d'évaluation entraîné sur mon PC.",
+    "en": "UCI-compatible chess engine built to face Stockfish, with an evaluation network trained on my own PC."
+   }
+  },
+  {
+   "id": "void",
+   "cat": "dev",
+   "t": "Void",
+   "ctx": {
+    "fr": "Application Android",
+    "en": "Android app"
+   },
+   "tech": [
+    "android"
+   ],
+   "d": {
+    "fr": "Écran de verrouillage animé pour Android, installé et testé au quotidien sur mon téléphone.",
+    "en": "Animated lock screen for Android, installed and tested daily on my phone."
+   }
+  },
+  {
+   "id": "cradle",
+   "cat": "dev",
+   "t": "Cradle of Stories",
+   "ctx": {
+    "fr": "Outil d'écriture",
+    "en": "Writing tool"
+   },
+   "tech": [
+    "js"
+   ],
+   "d": {
+    "fr": "Machine à écrire en HTML dans laquelle j'écris mes nouvelles.",
+    "en": "An HTML typewriter I write my short stories in."
+   }
+  },
+  {
+   "id": "mod-minecraft",
+   "cat": "dev",
+   "st": "wip",
+   "t": {
+    "fr": "Modpack Minecraft",
+    "en": "Minecraft modpack"
+   },
+   "ctx": "MCreator",
+   "tech": [
+    "mc"
+   ],
+   "d": {
+    "fr": "Premier mod fonctionnel tiré de mon univers de fiction, base d'un modpack où les mods interagissent entre eux.",
+    "en": "A first working mod drawn from my fictional universe, the base of a modpack where mods interact with each other."
+   }
+  },
+  {
+   "id": "outils",
+   "cat": "dev",
+   "t": {
+    "fr": "Outils et petits jeux",
+    "en": "Tools and small games"
+   },
+   "ctx": {
+    "fr": "Projets personnels",
+    "en": "Personal projects"
+   },
+   "tech": [
+    "rust",
+    "py",
+    "c",
+    "ps",
+    "js"
+   ],
+   "d": {
+    "fr": "Solveur A*, générateur de cartes en ligne de commande avec noms en chaînes de Markov, générateur de monde Minecraft, jeu de stratégie temps réel en HTML5, calculatrice de très grands nombres en C, diagnostic matériel en PowerShell, Advent of Code en Rust.",
+    "en": "A* solver, command-line map generator with Markov-chain names, Minecraft world generator, real-time strategy game in HTML5, arbitrary-precision calculator in C, hardware diagnostics in PowerShell, Advent of Code in Rust."
+   }
+  },
+  {
+   "id": "cours-ihm-vr",
+   "cat": "res",
+   "t": {
+    "fr": "Cours vidéo : IHM en réalité virtuelle",
+    "en": "Video course: VR interaction"
+   },
+   "ctx": {
+    "fr": "ESGI · équipe de 4",
+    "en": "ESGI · team of 4"
+   },
+   "tech": [],
+   "d": {
+    "fr": "Cours d'1 h 30 sur les nouvelles interfaces de la VR : locomotion, haptique, stimulation vestibulaire. J'écris et narre le module sur les implants neuronaux.",
+    "en": "A 90-minute course on new VR interfaces: locomotion, haptics, vestibular stimulation. I write and narrate the module on neural implants."
+   }
+  },
+  {
+   "id": "veille-siggraph",
+   "cat": "res",
+   "t": {
+    "fr": "Veille SIGGRAPH : world models",
+    "en": "SIGGRAPH research watch: world models"
+   },
+   "ctx": {
+    "fr": "ESGI · veille technologique",
+    "en": "ESGI · tech watch"
+   },
+   "tech": [
+    "zotero"
+   ],
+   "d": {
+    "fr": "Dossier de lecture sur les world models, des grilles d'occupation d'Elfes (1989) aux modèles récents, avec la méthode des trois passes et une bibliothèque Zotero. Il a nourri PrEvo.",
+    "en": "Reading dossier on world models, from Elfes's occupancy grids (1989) to recent models, using the three-pass method and a Zotero library. It fed into PrEvo."
+   }
+  }
+ ],
+ "E": [
+  {
+   "y": "2024",
+   "r": {
+    "fr": "Développeur Web Full Stack",
+    "en": "Full-Stack Web Developer"
+   },
+   "o": "IUIS Sorbonne Universités",
+   "tech": [
+    "js",
+    "sql"
+   ],
+   "it": {
+    "fr": [
+     "Refonte complète du site institutionnel (HTML, CSS, JavaScript), responsive mobile et desktop",
+     "Modules CMS reliés à une base de données",
+     "Automatisation des sauvegardes serveur"
+    ],
+    "en": [
+     "Full redesign of the institutional website (HTML, CSS, JavaScript), responsive on mobile and desktop",
+     "CMS modules connected to a database",
+     "Automated server backups"
+    ]
+   }
+  },
+  {
+   "y": "2023",
+   "r": {
+    "fr": "Développeur d'Applications",
+    "en": "Application Developer"
+   },
+   "o": "IUT Sénart-Fontainebleau",
+   "tech": [
+    "js",
+    "ci"
+   ],
+   "it": {
+    "fr": [
+     "Module web de gestion de machines virtuelles",
+     "Tests unitaires et intégration continue (CI/CD)"
+    ],
+    "en": [
+     "Web module for managing virtual machines",
+     "Unit tests and continuous integration (CI/CD)"
+    ]
+   }
+  }
+ ],
+ "ED": [
+  {
+   "y": "2025 – 2027",
+   "t": {
+    "fr": "Mastère Ingénierie RV et Jeux Vidéo",
+    "en": "Master's in VR & Video Game Engineering"
+   },
+   "o": {
+    "fr": "ESGI Paris · en cours",
+    "en": "ESGI Paris · in progress"
+   }
+  },
+  {
+   "y": "2022 – 2025",
+   "t": {
+    "fr": "Bachelor Développement Web",
+    "en": "Bachelor's in Web Development"
+   },
+   "o": {
+    "fr": "Efrei Paris",
+    "en": "Efrei Paris"
+   }
+  }
+ ],
+ "TL": [
+  {
+   "lane": 0,
+   "cls": "edu",
+   "a": 2022.7,
+   "b": 2025.5,
+   "t": {
+    "fr": "Bachelor Développement Web · Efrei",
+    "en": "Bachelor's, Web Development · Efrei"
+   },
+   "s": {
+    "fr": "Efrei",
+    "en": "Efrei"
+   }
+  },
+  {
+   "lane": 0,
+   "cls": "edu",
+   "a": 2025.7,
+   "b": 2027.6,
+   "t": {
+    "fr": "Mastère RV et Jeux Vidéo · ESGI",
+    "en": "Master's, VR & Games · ESGI"
+   },
+   "s": {
+    "fr": "ESGI",
+    "en": "ESGI"
+   }
+  },
+  {
+   "lane": 1,
+   "cls": "job",
+   "a": 2023.3,
+   "b": 2023.7,
+   "t": "IUT",
+   "s": "IUT"
+  },
+  {
+   "lane": 1,
+   "cls": "job",
+   "a": 2024.3,
+   "b": 2024.7,
+   "t": "IUIS",
+   "s": "IUIS"
+  },
+  {
+   "lane": 1,
+   "cls": "goal",
+   "a": 2027,
+   "b": 2028,
+   "t": {
+    "fr": "Alternance",
+    "en": "Work-study"
+   },
+   "s": {
+    "fr": "Alt.",
+    "en": "W-S"
+   }
+  }
+ ],
+ "LG": [
+  [
+   {
+    "fr": "Français",
+    "en": "French"
+   },
+   {
+    "fr": "natif",
+    "en": "native"
+   }
+  ],
+  [
+   {
+    "fr": "Anglais",
+    "en": "English"
+   },
+   {
+    "fr": "B2 professionnel",
+    "en": "B2, professional"
+   }
+  ]
+ ],
+ "OFF": [
+  {
+   "c": "--c-gfx",
+   "ico": "M4 4h16v16H4zM8 8h8M8 12h8M8 16h5",
+   "t": {
+    "fr": "Écrire de la fiction",
+    "en": "Writing fiction"
+   },
+   "d": {
+    "fr": "Des nouvelles, dont « SIX », sur six enfants-dieux. Je les tape dans une machine à écrire que j'ai codée.",
+    "en": "Short stories, including “SIX”, about six child gods. I type them in a typewriter I coded myself."
+   },
+   "open": [
+    "cradle",
+    "nullsh"
+   ]
+  },
+  {
+   "c": "--c-rt",
+   "ico": "M12 2l9 5v10l-9 5-9-5V7zM12 2v20M3 7l9 5 9-5",
+   "t": {
+    "fr": "Construire des univers",
+    "en": "Building worlds"
+   },
+   "d": {
+    "fr": "Une cosmologie maison qui nourrit mes parties de jeu de rôle, dont je prépare les cartes, et que je transpose dans des jeux et des mods.",
+    "en": "A homemade cosmology that drives my tabletop campaigns, whose maps I prepare, and that I carry over into games and mods."
+   },
+   "open": [
+    "mod-minecraft",
+    "lambda-siege"
+   ]
+  },
+  {
+   "c": "--c-res",
+   "ico": "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+   "t": {
+    "fr": "Composer",
+    "en": "Composing"
+   },
+   "d": {
+    "fr": "Des chansons écrites pour mes univers, chantées par des voix de synthèse OpenUtau.",
+    "en": "Songs written for my worlds, sung by OpenUtau synthetic voices."
+   },
+   "open": []
+  },
+  {
+   "c": "--c-dev",
+   "ico": "M8 21h8M10 21V9l-3-3 2-3h6l2 3-3 3v12",
+   "t": {
+    "fr": "Apprendre les échecs",
+    "en": "Learning chess"
+   },
+   "d": {
+    "fr": "J'apprends en jouant, et j'ai écrit un moteur pour comprendre comment une machine pense une position.",
+    "en": "I learn by playing, and I wrote an engine to understand how a machine thinks about a position."
+   },
+   "open": [
+    "kestrel"
+   ]
+  }
+ ],
+ "S": [
+  {
+   "c": "--c-dev",
+   "t": {
+    "fr": "Web et back-end",
+    "en": "Web & back-end"
+   },
+   "k": [
+    "js",
+    "vue",
+    "sql",
+    "py",
+    "react",
+    "node"
+   ],
+   "x": [
+    "HTML5",
+    "CSS3",
+    "REST",
+    "JWT",
+    "MVC",
+    "PostgreSQL",
+    "MySQL",
+    "Firebase"
+   ]
+  },
+  {
+   "c": "--c-rt",
+   "t": {
+    "fr": "Temps réel et moteurs",
+    "en": "Real-time & engines"
+   },
+   "k": [
+    "ue",
+    "unity",
+    "cpp",
+    "cs",
+    "bp"
+   ],
+   "x": [
+    "Godot",
+    "OpenGL",
+    "Vulkan"
+   ]
+  },
+  {
+   "c": "--c-gfx",
+   "t": {
+    "fr": "Graphismes et 3D",
+    "en": "Graphics & 3D"
+   },
+   "k": [
+    "hlsl",
+    "glsl",
+    "houdini",
+    "blender",
+    "gh",
+    "krita",
+    "imgui",
+    "egui"
+   ]
+  },
+  {
+   "c": "--c-rt",
+   "t": {
+    "fr": "Réalité virtuelle et augmentée",
+    "en": "Virtual & augmented reality"
+   },
+   "k": [
+    "xr",
+    "audio",
+    "android"
+   ]
+  },
+  {
+   "c": "--c-dev",
+   "t": {
+    "fr": "Systèmes et langages",
+    "en": "Systems & languages"
+   },
+   "k": [
+    "c",
+    "rust",
+    "asm",
+    "scheme",
+    "ps",
+    "nn",
+    "llm"
+   ]
+  },
+  {
+   "c": "--c-res",
+   "t": {
+    "fr": "Qualité et méthode",
+    "en": "Quality & process"
+   },
+   "k": [
+    "ci",
+    "zotero"
+   ],
+   "x": [
+    {
+     "fr": "tests unitaires",
+     "en": "unit tests"
+    },
+    {
+     "fr": "revue de code",
+     "en": "code review"
+    },
+    "Agile",
+    "Scrum",
+    "Docker",
+    "Linux"
+   ]
+  }
+ ]
+}
