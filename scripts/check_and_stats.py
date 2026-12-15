@@ -35,9 +35,19 @@ for p in data["P"]:
         for text in langs(p[key], f"projet {pid}.{key}"):
             if "—" in text:
                 errors.append(f"projet {pid}.{key} : tiret cadratin")
+    if p.get("live") not in (None, "sand", "post"):
+        errors.append(f"projet {pid} : démo inconnue {p['live']}")
+    if p.get("media"):
+        import os
+        for k in ("v", "poster"):
+            f = p["media"].get(k)
+            if f and not os.path.isfile(os.path.join("src", f)):
+                errors.append(f"projet {pid} : fichier média absent src/{f}")
     if p.get("url") and not p["url"].startswith("https://"):
         errors.append(f"projet {pid} : lien non https")
 for g in data["S"]:
+    if "p" in g:
+        langs(g["p"], f"compétence {g['t']['fr']}.p")
     for t in g["k"]:
         if t not in techs:
             errors.append(f"compétence inconnue {t}")

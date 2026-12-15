@@ -113,7 +113,8 @@
    "d": {
     "fr": "Plugin qui greffe sur le rendu d'un jeu un pipeline de post-traitement temps réel : 44 passes d'effets et 617 réglages dans une interface ImGui, avec annulation, préréglages partageables et export PNG haute résolution. Environ 12 000 lignes, versions publiées, tests automatisés et audit qualité avant la 1.0.",
     "en": "Plugin that adds a real-time post-processing pipeline to a game's renderer: 44 effect passes and 617 settings in an ImGui interface, with undo, shareable presets and high-resolution PNG export. About 12,000 lines, versioned releases, automated tests and a quality audit before 1.0."
-   }
+   },
+   "live": "post"
   },
   {
    "id": "prevo",
@@ -173,7 +174,8 @@
    "d": {
     "fr": "Bac à sable physique sur GPU : sable et eau simulés. Une version 2D suit, où matériaux et interactions se créent en jeu par programmation nodale.",
     "en": "GPU physics sandbox: simulated sand and water. A 2D version follows, where materials and interactions are created in-game through node-based programming."
-   }
+   },
+   "live": "sand"
   },
   {
    "id": "palimpsest",
@@ -800,6 +802,66 @@
  ],
  "S": [
   {
+   "c": "--c-rt",
+   "t": {
+    "fr": "Temps réel et moteurs",
+    "en": "Real-time & engines"
+   },
+   "k": [
+    "ue",
+    "unity",
+    "cpp",
+    "cs",
+    "bp"
+   ],
+   "x": [
+    "Godot",
+    "OpenGL",
+    "Vulkan"
+   ],
+   "p": {
+    "fr": "Le modèle du monde en C++ d'une simulation d'agents sous Unreal, un plugin d'éditeur Unreal 5.7 et une physique 2D écrite à la main.",
+    "en": "The C++ world model of an agent simulation in Unreal, an Unreal 5.7 editor plugin and hand-written 2D physics."
+   }
+  },
+  {
+   "c": "--c-gfx",
+   "t": {
+    "fr": "Graphismes et 3D",
+    "en": "Graphics & 3D"
+   },
+   "k": [
+    "hlsl",
+    "glsl",
+    "houdini",
+    "blender",
+    "gh",
+    "krita",
+    "imgui",
+    "egui"
+   ],
+   "p": {
+    "fr": "44 passes de post-traitement en HLSL publiées en versions, et des shaders GLSL réglables en direct.",
+    "en": "44 HLSL post-processing passes shipped in versioned releases, and GLSL shaders tuned live."
+   }
+  },
+  {
+   "c": "--c-rt",
+   "t": {
+    "fr": "Réalité virtuelle et augmentée",
+    "en": "Virtual & augmented reality"
+   },
+   "k": [
+    "xr",
+    "audio",
+    "android"
+   ],
+   "p": {
+    "fr": "Son spatialisé avec Steam Audio et réalité augmentée par marqueurs Vuforia, testés sur Android.",
+    "en": "Spatial audio with Steam Audio and marker-based AR with Vuforia, tested on Android."
+   }
+  },
+  {
    "c": "--c-dev",
    "t": {
     "fr": "Web et back-end",
@@ -822,55 +884,11 @@
     "PostgreSQL",
     "MySQL",
     "Firebase"
-   ]
-  },
-  {
-   "c": "--c-rt",
-   "t": {
-    "fr": "Temps réel et moteurs",
-    "en": "Real-time & engines"
-   },
-   "k": [
-    "ue",
-    "unity",
-    "cpp",
-    "cs",
-    "bp"
    ],
-   "x": [
-    "Godot",
-    "OpenGL",
-    "Vulkan"
-   ]
-  },
-  {
-   "c": "--c-gfx",
-   "t": {
-    "fr": "Graphismes et 3D",
-    "en": "Graphics & 3D"
-   },
-   "k": [
-    "hlsl",
-    "glsl",
-    "houdini",
-    "blender",
-    "gh",
-    "krita",
-    "imgui",
-    "egui"
-   ]
-  },
-  {
-   "c": "--c-rt",
-   "t": {
-    "fr": "Réalité virtuelle et augmentée",
-    "en": "Virtual & augmented reality"
-   },
-   "k": [
-    "xr",
-    "audio",
-    "android"
-   ]
+   "p": {
+    "fr": "Une application de gestion full stack (JWT, CRUD, SQL) et ce site, construit, vérifié et déployé par CI.",
+    "en": "A full-stack management app (JWT, CRUD, SQL) and this site, built, checked and deployed through CI."
+   }
   },
   {
    "c": "--c-dev",
@@ -886,7 +904,11 @@
     "ps",
     "nn",
     "llm"
-   ]
+   ],
+   "p": {
+    "fr": "Un terminal complet en assembleur et un moteur d'échecs UCI avec réseau d'évaluation entraîné.",
+    "en": "A full terminal in assembly and a UCI chess engine with a trained evaluation network."
+   }
   },
   {
    "c": "--c-res",
@@ -911,7 +933,11 @@
     "Scrum",
     "Docker",
     "Linux"
-   ]
+   ],
+   "p": {
+    "fr": "Le dépôt et les règles CI/CD d'un projet d'équipe, des pull requests relues à deux et des tests automatisés.",
+    "en": "The repository and CI/CD rules of a team project, pull requests reviewed in pairs and automated tests."
+   }
   }
  ]
 }

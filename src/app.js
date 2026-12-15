@@ -9,9 +9,14 @@ const {CAT, T, ST, P, E, ED, TL, LG, OFF, S} = window.CV;
 const B = window.BUILD;
 
 const UI = {
-  fr:{title:'Ariel Amzallag · Développeur',search:'Rechercher',
-    role:'Développeur web, back-end <em>et temps réel</em>',avail:"Alternance dès janvier 2027 · 3 semaines en entreprise, 1 à l'école",
-    profile:"Formé au développement web (Bachelor Efrei), je prépare le Mastère Ingénierie RV et Jeux Vidéo à l'ESGI. J'écris du front, du back et du code temps réel en C++ et C#, en équipe, avec Git, revue de code et intégration continue.",
+  fr:{title:'Ariel Amzallag · Développeur temps réel, outils et systèmes',search:'Rechercher',
+    liveBadge:'WebGL en direct',videoBadge:'Vidéo',liveMat:'Matière',livePasses:'Passes',liveReset:'Réinitialiser',before:'avant',after:'après',
+    mats:[[2,'Sable'],[1,'Eau'],[3,'Mur'],[0,'Gomme']],passes:['Bloom','Aberration chromatique','Étalonnage','Tonemapping ACES','Vignette','Grain'],
+    liveAria:{sand:'Simulation de sable et d’eau en direct',post:'Scène 3D avec passes de post-traitement, avant et après'},
+    liveCap:{sand:"Démo jouable, réécrite pour le navigateur : le principe de la simulation, un automate cellulaire calculé sur le GPU en WebGL2. Dessinez dans la zone.",
+      post:"Démo jouable, réécrite pour le navigateur : 6 des 44 passes, en GLSL, sur une scène HDR générée. Glissez pour comparer avant et après, cochez pour couper une passe."},
+    role:'Développeur <em>temps réel, outils et systèmes</em><small class="stk">C++ · C# · Python</small>',avail:"Alternance dès janvier 2027 · 3 semaines en entreprise, 1 à l'école",
+    profile:"Formé au développement web (Bachelor Efrei), en Mastère Ingénierie RV et Jeux Vidéo à l'ESGI. J'ai livré un pipeline de post-traitement temps réel en C# et HLSL (44 passes, environ 12 000 lignes, versions publiées), écrit en C++ le modèle du monde d'une simulation d'agents sous Unreal et construit des applications web full stack. En équipe, avec Git, revue de code et intégration continue.",
     navProjects:'Projets',navPath:'Parcours',navSkills:'Compétences',navContact:'Contact',
     ctaProjects:'Voir les projets',ctaContact:'Me contacter',pdf:'CV en PDF',mapTitle:"Ma stack, à l'usage",
     mapHint:'Taille = nombre de projets qui l’utilisent. Touchez une techno pour filtrer.',
@@ -35,9 +40,14 @@ const UI = {
     shGlsl:'Version exécutée ici, en WebGL.',shHlsl:'Le même shader porté en HLSL, prêt pour DirectX, Unreal ou Unity. Il ne tourne pas dans le navigateur.',
     shCopy:'Copier le code',shCopied:'Shader copié',imSpeed:'vitesse',imWarp:'déformation',imFil:'filaments',imGlow:'lueur',imReset:'Réinitialiser',
     cloudMore:n=>`Voir les ${n} technos`,showRest:n=>`Voir les ${n} autres projets`,cloudLess:'Réduire',mSeams:'Coulisses',mShader:'Shader du fond',sndOn:'Sons spatialisés activés',sndOff:'Sons coupés',sndLabel:'Sons spatialisés'},
-  en:{title:'Ariel Amzallag · Developer',search:'Search',
-    role:'Web, back-end <em>and real-time</em> developer',avail:'Work-study from January 2027 · 3 weeks at the company, 1 at school',
-    profile:"Trained in web development (Bachelor's, Efrei), now studying for a Master's in VR & Video Game Engineering at ESGI. I write front-end, back-end and real-time code in C++ and C#, in teams, with Git, code review and continuous integration.",
+  en:{title:'Ariel Amzallag · Real-time, tools & systems developer',search:'Search',
+    liveBadge:'Live WebGL',videoBadge:'Video',liveMat:'Material',livePasses:'Passes',liveReset:'Reset',before:'before',after:'after',
+    mats:[[2,'Sand'],[1,'Water'],[3,'Wall'],[0,'Eraser']],passes:['Bloom','Chromatic aberration','Color grading','ACES tonemapping','Vignette','Film grain'],
+    liveAria:{sand:'Live sand and water simulation',post:'3D scene with post-processing passes, before and after'},
+    liveCap:{sand:'Playable demo, rewritten for the browser: the principle behind the simulation, a cellular automaton computed on the GPU with WebGL2. Draw in the area.',
+      post:'Playable demo, rewritten for the browser: 6 of the 44 passes, in GLSL, on a generated HDR scene. Drag to compare before and after, untick to turn a pass off.'},
+    role:'<em>Real-time, tools &amp; systems</em> developer<small class="stk">C++ · C# · Python</small>',avail:'Work-study from January 2027 · 3 weeks at the company, 1 at school',
+    profile:"Trained in web development (Bachelor's, Efrei), now in a Master's in VR & Video Game Engineering at ESGI. I shipped a real-time post-processing pipeline in C# and HLSL (44 passes, about 12,000 lines, versioned releases), wrote the C++ world model of an agent simulation in Unreal and built full-stack web apps. In teams, with Git, code review and continuous integration.",
     navProjects:'Projects',navPath:'Background',navSkills:'Skills',navContact:'Contact',
     ctaProjects:'See projects',ctaContact:'Get in touch',pdf:'PDF résumé',mapTitle:'My stack, by use',
     mapHint:'Size = number of projects using it. Tap a technology to filter.',
@@ -179,7 +189,9 @@ Vue.createApp({
       return [{k:'all', label:UI[st.lang].all, c:'--ink', n:n('all')}, ...Object.entries(CAT).map(([k,v]) => ({k, label:v.short[st.lang], c:v.c, n:n(k)}))];
     });
     return {st, ui, shown, listed, wide, tabs, CAT, ST, covers:B.covers, tx:v => (st.lang, tx(v)), tn:id => (st.lang, tn(id))};
-  }
+  },
+  mounted(){ Live.scan(document.getElementById('projApp')); },
+  updated(){ Vue.nextTick(() => Live.scan(document.getElementById('projApp'))); }
 }).mount('#projApp');
 // nombre de colonnes réel de la grille, relu à chaque redimensionnement
 const gridEl = $('#projApp .grid');
@@ -198,6 +210,7 @@ function Skills({lang, sel}){
   return h(React.Fragment, null,
     S.map((g, gi) => h('article', {key:gi, style:{'--c':`var(${g.c})`}},
       h('h3', null, tx(g.t)),
+      g.p ? h('p', {className:'proof'}, h('span', {'aria-hidden':'true'}, '↳ '), tx(g.p)) : null,
       h('div', null, g.k.map(id => { const u = usage(id);
         return h('div', {className:'meter', key:id},
           h('button', {type:'button', 'data-t':id, 'aria-pressed':String(sel === id)}, tn(id)),
@@ -254,18 +267,37 @@ function openDetail(id, push = true){
   st.all = true;
   const C = CAT[p.cat], rel = relatedOf(id);
   det.style.setProperty('--c', `var(${C.c})`);
+  det.querySelectorAll('canvas.live').forEach(Live.dispose);
+  const u = UI[L];
+  const media = p.live ? `<canvas class="live" data-kind="${p.live}" aria-label="${esc(u.liveAria[p.live])}" role="img"></canvas><span class="lv"><i aria-hidden="true"></i>${u.liveBadge}</span>`
+    : p.media ? `<video class="live" src="${p.media.v}" ${p.media.poster ? `poster="${p.media.poster}"` : ''} controls muted loop playsinline autoplay preload="metadata"></video>` : '';
+  const ctl = p.live === 'sand' ? `<div class="lctl" role="group" aria-label="${u.liveMat}">${u.mats.map((m, i) => `<button type="button" data-mat="${m[0]}" aria-pressed="${i === 0}">${m[1]}</button>`).join('')}<button type="button" data-lreset>${u.liveReset}</button></div>`
+    : p.live === 'post' ? `<div class="lctl" role="group" aria-label="${u.livePasses}">${u.passes.map((n, i) => `<label><input type="checkbox" data-pass="${i}" checked> ${n}</label>`).join('')}<label class="spl">${u.before} <input type="range" min="0" max="100" value="50" data-split aria-label="${u.before} / ${u.after}"> ${u.after}</label></div>` : '';
   det.innerHTML = `<button type="button" class="x" id="detX" aria-label="${UI[L].close}">×</button>
-    <div class="cover"><span class="art">${B.covers[p.id]}</span><span class="cat">${esc(tx(C))}</span>${p.st ? `<span class="st">${esc(tx(ST[p.st]))}</span>` : ''}</div>
+    <div class="cover${media ? ' has-live' : ''}"><span class="art">${B.covers[p.id]}</span>${media}<span class="cat">${esc(tx(C))}</span>${p.st ? `<span class="st">${esc(tx(ST[p.st]))}</span>` : ''}</div>
+    ${p.live ? `<p class="lcap">${u.liveCap[p.live]}</p>${ctl}` : ''}
     <div class="db"><div class="muted">${esc(tx(p.ctx))}</div><h3 id="detT">${esc(tx(p.t))}</h3><p style="margin:0;font-size:17px">${esc(tx(p.d))}</p>
     ${p.tech.length ? `<div class="tags">${p.tech.map(chipHtml).join('')}</div>` : ''}
     ${p.url ? `<a href="${p.url}" style="font-weight:600">${UI[L].repo} ↗</a>` : ''}
     ${rel.length ? `<div class="rel"><h4>${UI[L].related} <span style="font-weight:400" class="${document.documentElement.classList.contains('seams') ? '' : 'muted'}">· ${UI[L].relatedBy}</span></h4><div>${rel.map(q => `<button type="button" data-open="${q.id}" style="--c:var(${CAT[q.cat].c})"><i aria-hidden="true"></i>${esc(tx(q.t))}</button>`).join('')}</div></div>` : ''}</div>`;
   if (!det.open) { try { det.showModal(); } catch(e) { det.setAttribute('open', ''); } }
   det.scrollTop = 0;
+  const lc = det.querySelector('canvas.live');
+  if (lc) {
+    const sl = det.querySelector('[data-split]');
+    const inst = Live.attach(lc, lc.dataset.kind, {interactive:true, big:true, onSplit:v => { if (sl) sl.value = Math.round(v * 100); }});
+    if (!inst) det.querySelectorAll('.lcap,.lctl,.lv').forEach(e => e.remove());
+    else {
+      det.querySelectorAll('[data-mat]').forEach(b => b.addEventListener('click', () => { inst.set('mat', +b.dataset.mat); det.querySelectorAll('[data-mat]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+      det.querySelector('[data-lreset]')?.addEventListener('click', () => inst.set('reset'));
+      det.querySelectorAll('[data-pass]').forEach(c => c.addEventListener('change', () => inst.set('pass', [+c.dataset.pass, c.checked])));
+      sl?.addEventListener('input', () => inst.set('split', sl.value / 100));
+    }
+  }
   if (push && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
 }
 const closeDetail = () => { if (det.open) det.close(); };
-det.addEventListener('close', () => { if (P.some(p => '#' + p.id === location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+det.addEventListener('close', () => { det.querySelectorAll('canvas.live').forEach(Live.dispose); det.querySelectorAll('video').forEach(v => v.pause()); if (P.some(p => '#' + p.id === location.hash)) history.replaceState(null, '', location.pathname + location.search); });
 det.addEventListener('click', e => { if (e.target === det || e.target.id === 'detX') closeDetail(); });
 
 /* =========================================================

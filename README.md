@@ -14,6 +14,7 @@ CV interactif en français et en anglais. Chaque techno affichée dans la sectio
 | C++ | « projets liés » (masques de bits, popcount), compilé en WebAssembly sans bibliothèque standard | `wasm/related.cpp` |
 | Assembleur | graine quotidienne du shader, écrite à la main en WebAssembly texte | `wasm/daily.wat` |
 | GLSL | shader du bandeau, exécuté en WebGL | `src/app.js` (`FRAG`) |
+| GLSL · WebGL2 | démos jouables dans les projets : automate sable / eau calculé sur le GPU (The Shore of Ashes), 6 passes de post-traitement sur une scène HDR (GPoseStudio) | `src/live.js` |
 | HLSL | le même shader porté pour DirectX, affiché à côté | `src/app.js` (`HLSL`) |
 | ImGui | panneau de réglages du shader, au style Dear ImGui | `src/index.html` (`.imgui`) |
 | Rust | génère les couvertures SVG des projets à la construction | `covers/src/main.rs` |
@@ -29,6 +30,18 @@ Les moteurs (Unreal, Unity, Godot) et les outils 3D (Blender, Houdini, Grasshopp
 ## Modifier le contenu
 
 Tout le texte (projets, parcours, compétences, en français et en anglais) est dans `data/cv.json`. Le script Python refuse la construction s'il manque une traduction, si une techno est inconnue ou si un lien n'est pas en https.
+
+### Ajouter une vidéo à un projet
+
+1. Exporter un extrait court (5 à 15 s, sans son, 720p), puis le compresser :
+   ```powershell
+   ffmpeg -i capture.mp4 -t 12 -an -vf "scale=1280:-2,fps=30" -c:v libx264 -crf 28 -preset veryfast -movflags +faststart src/media/mon-projet.mp4
+   ffmpeg -ss 2 -i src/media/mon-projet.mp4 -frames:v 1 -q:v 4 src/media/mon-projet.jpg
+   ```
+   Viser moins de 4 Mo par vidéo.
+2. Dans `data/cv.json`, ajouter au projet : `"media": {"v": "media/mon-projet.mp4", "poster": "media/mon-projet.jpg"}`.
+
+La carte lit la vidéo en boucle, sans son, seulement quand elle est à l'écran (jamais si l'utilisateur a demandé moins d'animations). La fiche du projet l'affiche avec les contrôles. Le script Python refuse la construction si un fichier indiqué manque.
 
 ## Construire en local
 

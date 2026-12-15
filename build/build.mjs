@@ -4,7 +4,7 @@
 // 3. compile les modules WebAssembly (C, C++, assembleur WAT)
 // 4. injecte le tout dans src/index.html et écrit dist/
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, cpSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -43,12 +43,13 @@ let html = readFileSync(r('src/index.html'), 'utf8')
   .replace('@@DATA@@', () => json(cv))
   .replace('@@BUILD@@', () => json(build))
   .replace('@@WASM@@', () => json(wasm))
-  .replace('@@APP@@', () => readFileSync(r('src/app.js'), 'utf8'));
+  .replace('@@APP@@', () => readFileSync(r('src/live.js'), 'utf8') + '\n' + readFileSync(r('src/app.js'), 'utf8'));
 if (html.includes('@@')) throw new Error('marqueur non remplacé');
 writeFileSync(r('dist/index.html'), html);
 for (const f of ['vue.global.prod.js', 'react.production.min.js', 'react-dom.production.min.js', 'sql-wasm.js', 'sql-wasm.wasm'])
   copyFileSync(r(`node_modules/.vendor/${f}`), r(`dist/vendor/${f}`));
 for (const f of ['manifest.webmanifest', 'icon.svg']) copyFileSync(r(`src/${f}`), r(`dist/${f}`));
+if (existsSync(r('src/media'))) cpSync(r('src/media'), r('dist/media'), { recursive: true });
 mkdirSync(r('dist/cv'), { recursive: true });
 for (const f of ['CV_Ariel_Amzallag_Developpeur_FR.pdf', 'CV_Ariel_Amzallag_Developer_EN.pdf']) copyFileSync(r(`src/cv/${f}`), r(`dist/cv/${f}`));
 console.log(`dist/index.html : ${(html.length / 1024).toFixed(0)} Ko · build ${sha}`);
