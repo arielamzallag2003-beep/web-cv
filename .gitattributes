@@ -2,3 +2,4 @@
 *.wasm binary
 *.png binary
 *.svg text eol=lf
+*.pdf binary

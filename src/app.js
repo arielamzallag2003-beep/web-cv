@@ -13,19 +13,19 @@ const UI = {
     role:'Développeur web, back-end <em>et temps réel</em>',avail:"Alternance dès janvier 2027 · 3 semaines en entreprise, 1 à l'école",
     profile:"Formé au développement web (Bachelor Efrei), je prépare le Mastère Ingénierie RV et Jeux Vidéo à l'ESGI. J'écris du front, du back et du code temps réel en C++ et C#, en équipe, avec Git, revue de code et intégration continue.",
     navProjects:'Projets',navPath:'Parcours',navSkills:'Compétences',navContact:'Contact',
-    ctaProjects:'Voir les projets',ctaContact:'Me contacter',print:'Imprimer ou PDF',mapTitle:"Ma stack, à l'usage",
+    ctaProjects:'Voir les projets',ctaContact:'Me contacter',pdf:'CV en PDF',mapTitle:"Ma stack, à l'usage",
     mapHint:'Taille = nombre de projets qui l’utilisent. Touchez une techno pour filtrer.',
     projTitle:'Projets',projSub:"École, équipe ou perso : ce que j'ai construit, du moteur de jeu au terminal en assembleur.",
     pathTitle:'Parcours',pathSub:'Du web au temps réel, en cinq ans.',expTitle:'Expérience',eduTitle:'Formation',langTitle:'Langues',skillsTitle:'Compétences',
     skillsHint:'Les barres comptent les projets de ce site qui utilisent chaque techno. Le point corail signale une techno qui fait aussi tourner cette page : touchez-le pour voir où.',
     legend:n=>`${n} technos de cette liste construisent cette page`,
-    contactTitle:'Une alternance en janvier ? Parlons-en.',contactLead:'Je réponds vite par email. Mon CV PDF est disponible sur demande, en français ou en anglais.',
+    contactTitle:'Une alternance en janvier ? Parlons-en.',contactLead:'Je réponds vite par email. Mon CV existe aussi en PDF, <a href="cv/CV_Ariel_Amzallag_Developpeur_FR.pdf" download>en français</a> ou <a href="cv/CV_Ariel_Amzallag_Developer_EN.pdf" download>en anglais</a>.',
     copy:"Copier l'adresse",ghHint:'Code des projets publics',whereK:'Où et quand',whereV:'Paris · dès janvier 2027',rhythm:"3 semaines en entreprise, 1 semaine à l'école",
     foot:'Ctrl K pour chercher · ² ou ` pour le terminal.',palFoot:'↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer',
     palPh:'Rechercher un projet, une techno, une action…',all:'Tous',filtered:(n,t)=>`${n} projet${n>1?'s':''} avec ${t}`,count:n=>`${n} projet${n>1?'s':''}`,clear:'Retirer le filtre',
     sqlTitle:'Requête SQL exécutée par SQLite, compilé en WebAssembly, pour ce filtre',
     copied:'Adresse copiée',copyFail:"Copie impossible : l'adresse est affichée à côté",repo:'Voir le dépôt',open:'Détails',close:'Fermer',related:'Projets liés',relatedBy:'calculés par un module C++ compilé en WebAssembly',
-    kProj:'projet',kTech:'techno',kSec:'section',kAct:'action',actLang:'Switch to English',actCopy:"Copier l'adresse email",actPrint:'Imprimer ou enregistrer en PDF',actClear:'Retirer le filtre',none:'Aucun résultat',pal:'Recherche',
+    kProj:'projet',kTech:'techno',kSec:'section',kAct:'action',actLang:'Switch to English',actCopy:"Copier l'adresse email",actPdf:'PDF du CV (télécharger)',actClear:'Retirer le filtre',none:'Aucun résultat',pal:'Recherche',
     actTerm:'Ouvrir le terminal',actShader:'Voir le shader du fond',actSeams:'Voir comment ce site est fait',actSound:'Activer ou couper les sons spatialisés',
     seamsOn:'Voir comment ce site est fait',seamsOff:'Masquer les coulisses',
     stP:'projets présentés',stT:'technos utilisées',stE:'expériences en entreprise',stY:"d'études en informatique",now:"aujourd'hui",
@@ -39,19 +39,19 @@ const UI = {
     role:'Web, back-end <em>and real-time</em> developer',avail:'Work-study from January 2027 · 3 weeks at the company, 1 at school',
     profile:"Trained in web development (Bachelor's, Efrei), now studying for a Master's in VR & Video Game Engineering at ESGI. I write front-end, back-end and real-time code in C++ and C#, in teams, with Git, code review and continuous integration.",
     navProjects:'Projects',navPath:'Background',navSkills:'Skills',navContact:'Contact',
-    ctaProjects:'See projects',ctaContact:'Get in touch',print:'Print or PDF',mapTitle:'My stack, by use',
+    ctaProjects:'See projects',ctaContact:'Get in touch',pdf:'PDF résumé',mapTitle:'My stack, by use',
     mapHint:'Size = number of projects using it. Tap a technology to filter.',
     projTitle:'Projects',projSub:'School, team or personal: what I have built, from game engines to an assembly terminal.',
     pathTitle:'Background',pathSub:'From web to real-time, in five years.',expTitle:'Experience',eduTitle:'Education',langTitle:'Languages',skillsTitle:'Skills',
     skillsHint:'Bars count the projects on this site that use each technology. The coral dot marks a technology that also runs this page: tap it to see where.',
     legend:n=>`${n} technologies from this list build this page`,
-    contactTitle:'A work-study in January? Let’s talk.',contactLead:'I answer email quickly. My PDF CV is available on request, in French or English.',
+    contactTitle:'A work-study in January? Let’s talk.',contactLead:'I answer email quickly. My résumé is also available as a PDF, <a href="cv/CV_Ariel_Amzallag_Developer_EN.pdf" download>in English</a> or <a href="cv/CV_Ariel_Amzallag_Developpeur_FR.pdf" download>in French</a>.',
     copy:'Copy address',ghHint:'Code of public projects',whereK:'Where and when',whereV:'Paris · from January 2027',rhythm:'3 weeks at the company, 1 week at school',
     foot:'Ctrl K to search · ` for the terminal.',palFoot:'↑ ↓ to move · Enter to open · Esc to close',
     palPh:'Search a project, a technology, an action…',all:'All',filtered:(n,t)=>`${n} project${n>1?'s':''} using ${t}`,count:n=>`${n} project${n>1?'s':''}`,clear:'Clear filter',
     sqlTitle:'SQL query run by SQLite, compiled to WebAssembly, for this filter',
     copied:'Address copied',copyFail:'Copy failed: the address is shown next to it',repo:'View repository',open:'Details',close:'Close',related:'Related projects',relatedBy:'computed by a C++ module compiled to WebAssembly',
-    kProj:'project',kTech:'technology',kSec:'section',kAct:'action',actLang:'Passer en français',actCopy:'Copy email address',actPrint:'Print or save as PDF',actClear:'Clear filter',none:'No results',pal:'Search',
+    kProj:'project',kTech:'technology',kSec:'section',kAct:'action',actLang:'Passer en français',actCopy:'Copy email address',actPdf:'PDF résumé (download)',actClear:'Clear filter',none:'No results',pal:'Search',
     actTerm:'Open the terminal',actShader:'View the background shader',actSeams:'See how this site is built',actSound:'Toggle spatial sounds',
     seamsOn:'See how this site is built',seamsOff:'Hide the seams',
     stP:'projects shown',stT:'technologies used',stE:'company placements',stY:'years studying computing',now:'today',
@@ -275,14 +275,14 @@ function setSel(id){ st.sel = (st.sel === id) ? null : id; if (st.sel) st.cat = 
 let toastT;
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
 async function copyMail(){ try { await navigator.clipboard.writeText('ariel.amzallag2003@gmail.com'); toast(UI[L].copied); } catch(e) { toast(UI[L].copyFail); } }
-const canPrint = window.self === window.top;
-function doPrint(){ if (!canPrint) return; st.sel = null; st.cat = 'all'; runFilter(); renderAll(); setTimeout(() => window.print(), 80); }
+const PDF = {fr:'cv/CV_Ariel_Amzallag_Developpeur_FR.pdf', en:'cv/CV_Ariel_Amzallag_Developer_EN.pdf'};
 function setLang(l){
   L = l; st.lang = l; store.set('cv-lang', l);
   document.documentElement.lang = l; document.title = UI[l].title;
   document.querySelectorAll('[data-i]').forEach(el => { const v = UI[l][el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
   document.querySelectorAll('[data-ih]').forEach(el => { el.innerHTML = UI[l][el.dataset.ih]; });
   $('.hero .lead').textContent = UI[l].profile;
+  $('#cvPdf').href = PDF[l]; $('#cvPdf').hreflang = l;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   $('#palIn').placeholder = UI[l].palPh; $('#pal').setAttribute('aria-label', UI[l].pal); $('#openPal').setAttribute('aria-label', UI[l].search); $('#sndBtn').setAttribute('aria-label', UI[l].sndLabel);
   syncSeamsBtn(); renderAll(); if (det.open) openDetail(location.hash.slice(1), false); if (shd.open) shRender();
@@ -485,7 +485,7 @@ function palItems(){
     {k:u.kAct, t:u.actSound, s:'son sound audio hrtf', run:() => sndBtn.click()},
     {k:u.kAct, t:u.actLang, s:'language langue english français', run:() => setLang(L === 'fr' ? 'en' : 'fr')},
     {k:u.kAct, t:u.actCopy, s:'email mail contact', run:copyMail},
-    ...(canPrint ? [{k:u.kAct, t:u.actPrint, s:'pdf print imprimer cv', run:doPrint}] : []),
+    {k:u.kAct, t:u.actPdf, s:'pdf cv resume télécharger download imprimer print', run:() => $('#cvPdf').click()},
     ...(st.sel ? [{k:u.kAct, t:u.actClear, s:'filtre filter', run:() => setSel(st.sel)}] : [])
   ];
 }
@@ -608,7 +608,6 @@ document.addEventListener('click', e => {
 });
 $('#copyMail').addEventListener('click', copyMail);
 $('#openPal').addEventListener('click', palOpen);
-const pb = $('#printBtn'); if (canPrint) { pb.hidden = false; pb.addEventListener('click', doPrint); }
 document.addEventListener('keydown', e => {
   const typing = /input|textarea/i.test(document.activeElement.tagName);
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : palOpen(); }
