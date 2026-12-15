@@ -4,6 +4,15 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      react:
+        patterns: ["react", "react-dom"]
+    ignore:
+      # React 19 ne fournit plus de build UMD, utilisé par build/vendor.mjs
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: cargo
     directory: "/covers"
     schedule:
@@ -12,3 +21,6 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
