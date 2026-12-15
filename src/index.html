@@ -338,6 +338,15 @@ html.seams .sqlq{display:block}
 .contact{position:relative;background:var(--band);color:var(--bink);padding:clamp(56px,8vw,96px) 0;overflow:hidden}
 .contact h2{font-size:clamp(34px,5.6vw,64px);max-width:16ch}
 .contact .lead{color:var(--bsoft);font-size:18px;margin:14px 0 30px;max-width:56ch}
+.rqth{margin-top:6px;padding-top:10px;border-top:1px solid #ffffff1f}
+.rqth summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px;font-size:15px;font-weight:600;color:var(--bink)}
+.rqth summary::-webkit-details-marker{display:none}
+.rqth summary:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:6px}
+.rqth .qi{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #ffffff4d;font:italic 700 12px/1 Georgia,serif;color:var(--bsoft);transition:background .15s,color .15s}
+.rqth details[open] .qi{background:var(--hot);border-color:var(--hot);color:#fff}
+.rqth p{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--bsoft)}
+.rqth a{color:var(--bink)}
+@media(pointer:coarse){.rqth summary{min-height:44px}}
 .contact .lead a{color:var(--bink);text-decoration:underline;text-underline-offset:3px}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -360,7 +369,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="cbox"><span class="k">Email</span><span class="v"><a href="mailto:ariel.amzallag2003@gmail.com">ariel.amzallag2003@gmail.com</a></span><button type="button" id="copyMail" data-i="copy">Copier l'adresse</button></div>
 <div class="cbox"><span class="k">GitHub</span><span class="v"><a href="https://github.com/arielamzallag2003-beep">arielamzallag2003-beep</a></span><span class="k" data-i="ghHint">Code des projets publics</span></div>
 <div class="cbox"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/ariel-amzallag-637710221/">Ariel Amzallag</a></span></div>
-<div class="cbox"><span class="k" data-i="whereK">Où et quand</span><span class="v" data-i="whereV">Paris · dès janvier 2027</span><span class="k" data-i="rhythm">3 semaines en entreprise, 1 semaine à l'école</span></div>
+<div class="cbox"><span class="k" data-i="whereK">Où et quand</span><span class="v" data-i="whereV">Paris · dès janvier 2027</span><span class="k" data-i="rhythm">3 semaines en entreprise, 1 semaine à l'école</span><div class="rqth" data-nosnippet><details><summary><span data-i="rqthK">Bénéficiaire de la RQTH</span><span class="qi" aria-hidden="true">i</span></summary><p data-ih="rqthD"></p></details></div></div>
 </div>
 </div>
 </section>
