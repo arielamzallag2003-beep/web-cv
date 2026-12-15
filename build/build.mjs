@@ -49,4 +49,6 @@ writeFileSync(r('dist/index.html'), html);
 for (const f of ['vue.global.prod.js', 'react.production.min.js', 'react-dom.production.min.js', 'sql-wasm.js', 'sql-wasm.wasm'])
   copyFileSync(r(`node_modules/.vendor/${f}`), r(`dist/vendor/${f}`));
 for (const f of ['manifest.webmanifest', 'icon.svg']) copyFileSync(r(`src/${f}`), r(`dist/${f}`));
+mkdirSync(r('dist/cv'), { recursive: true });
+for (const f of ['CV_Ariel_Amzallag_Developpeur_FR.pdf', 'CV_Ariel_Amzallag_Developer_EN.pdf']) copyFileSync(r(`src/cv/${f}`), r(`dist/cv/${f}`));
 console.log(`dist/index.html : ${(html.length / 1024).toFixed(0)} Ko · build ${sha}`);
