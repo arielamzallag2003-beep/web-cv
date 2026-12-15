@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ariel Amzallag · Développeur</title>
+<title>Ariel Amzallag · Développeur temps réel, outils et systèmes</title>
 <meta name="claude:search" content="Interactive bilingual web CV and developer portfolio (French and English). A live GLSL shader header, a project grid that filters through an in-browser SQL database, a skills section, a built-in terminal and a search palette. A &quot;see how this site is built&quot; mode outlines which technology runs each part. Deep teal bands, white page, coral highlights.">
-<meta name="description" content="Ariel Amzallag, développeur web, back-end et temps réel (C++, C#, Unreal, Unity, Vue.js). Recherche une alternance dès janvier 2027.">
-<meta property="og:title" content="Ariel Amzallag · Développeur">
-<meta property="og:description" content="Développeur web, back-end et temps réel. Alternance dès janvier 2027.">
+<meta name="description" content="Ariel Amzallag, développeur temps réel, outils et systèmes (C++, C#, Python, Unreal, Unity). Pipeline de post-traitement temps réel livré, simulations, outils et web full stack. Alternance dès janvier 2027.">
+<meta property="og:title" content="Ariel Amzallag · Développeur temps réel, outils et systèmes">
+<meta property="og:description" content="Développeur temps réel, outils et systèmes (C++ · C# · Python). Alternance dès janvier 2027.">
 <meta property="og:type" content="profile">
 <meta name="theme-color" content="#0c3b38">
 <link rel="manifest" href="manifest.webmanifest">
@@ -106,7 +106,8 @@ nav{padding-top:env(safe-area-inset-top)}
 .shbtn{font:500 13px 'JetBrains Mono',monospace;color:var(--bsoft);background:#04181699;border:1px solid #ffffff26;border-radius:9px;min-height:44px;padding:0 12px}
 .more-t{display:none;margin-top:10px;background:none;border:0;color:var(--bink);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0}
 .shbtn:hover{color:#fff;border-color:var(--hot)}
-.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:700;letter-spacing:-.035em;line-height:.98}
+.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.hero h1 .stk{display:block;margin-top:16px;font:500 clamp(15px,1.6vw,19px)/1.2 'JetBrains Mono',monospace;letter-spacing:0;color:var(--bsoft)}
 .hero h1 em{font-style:normal;color:var(--hot)}
 .avail{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0;padding:9px 16px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff26;font-size:15px}
 .avail i{width:9px;height:9px;border-radius:50%;background:#5ee0a0;box-shadow:0 0 0 4px #5ee0a033;animation:pulse 2.4s infinite}
@@ -153,7 +154,7 @@ nav{padding-top:env(safe-area-inset-top)}
 <div class="wrap">
 <div>
 <p class="hi"><span class="prompt" aria-hidden="true">$ whoami</span><b>Ariel Amzallag</b><span>· Paris</span></p>
-<h1 data-ih="role">Développeur web, back-end <em>et temps réel</em></h1>
+<h1 data-ih="role">Développeur <em>temps réel, outils et systèmes</em><small class="stk">C++ · C# · Python</small></h1>
 <p class="avail"><i aria-hidden="true"></i><span data-i="avail">Alternance dès janvier 2027 · 3 semaines en entreprise, 1 à l'école</span></p>
 <p class="lead" data-i="profile"></p>
 <div class="cta">
@@ -208,6 +209,22 @@ section.alt{background:var(--alt)}
 .sqlq{font:12.5px 'JetBrains Mono',monospace;color:var(--soft);background:var(--chip);border-radius:6px;padding:6px 9px;overflow-wrap:anywhere;flex-basis:100%;display:none}
 html.seams .sqlq{display:block}
 .cover .cat{position:absolute;left:14px;top:12px;font:600 12px 'JetBrains Mono',monospace;background:#00000066;color:#fff;padding:5px 8px;border-radius:6px;backdrop-filter:blur(4px)}
+.cover .live{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity .4s}
+.cover .live.on,.cover video.live{opacity:1}
+.cover .lv{position:absolute;left:14px;bottom:12px;display:inline-flex;align-items:center;gap:6px;font:600 12px 'JetBrains Mono',monospace;background:#000000a0;color:#fff;padding:5px 8px;border-radius:6px;backdrop-filter:blur(4px);pointer-events:none}
+.cover .lv i{width:7px;height:7px;border-radius:50%;background:var(--hot);animation:lvp 1.6s ease-in-out infinite}
+@keyframes lvp{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.cover .lv i{animation:none}}
+.det .cover.has-live{height:auto;aspect-ratio:16/9;max-height:56vh}
+.det .cover.has-live .live{cursor:crosshair}
+.det .lcap{margin:14px 24px 0;font-size:14px;color:var(--soft);line-height:1.5}
+.det .lctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 24px 0;align-items:center}
+.det .lctl button,.det .lctl label{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:600 14px 'Space Grotesk',sans-serif;color:var(--ink);cursor:pointer}
+.det .lctl button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.det .lctl input[type=checkbox]{accent-color:var(--c);width:16px;height:16px;margin:0}
+.det .lctl .spl{flex:1 1 100%;border:none;padding:0;font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--soft)}
+.det .lctl .spl input{flex:1;accent-color:var(--c)}
+@media(pointer:coarse){.det .lctl button,.det .lctl label{min-height:44px}}
 .cover .st{position:absolute;right:14px;top:12px;font:600 12px 'JetBrains Mono',monospace;background:var(--hot);color:#fff;padding:5px 8px;border-radius:6px}
 .cbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
 .card h3{font-size:22px}
@@ -235,7 +252,7 @@ html.seams .sqlq{display:block}
 </div>
 <div class="grid">
 <article v-for="p in listed" :key="p.id" class="card" :class="{big: wide.has(p.id), hit: !!st.sel}" :id="p.id" :style="{'--c': 'var(' + CAT[p.cat].c + ')'}">
-<div class="ci"><a class="cover" :href="'#' + p.id" :data-open="p.id" :aria-label="ui.open + ' : ' + tx(p.t)"><span class="art" v-html="covers[p.id]"></span><span class="cat">{{ tx(CAT[p.cat].short) }}</span><span class="st" v-if="p.st">{{ tx(ST[p.st]) }}</span></a>
+<div class="ci"><a class="cover" :href="'#' + p.id" :data-open="p.id" :aria-label="ui.open + ' : ' + tx(p.t)"><span class="art" v-html="covers[p.id]"></span><canvas v-if="p.live" class="live" :data-live="p.live" aria-hidden="true"></canvas><video v-else-if="p.media" class="live" :data-src="p.media.v" :poster="p.media.poster" muted loop playsinline preload="none" aria-hidden="true"></video><span class="lv" v-if="p.live || p.media"><i aria-hidden="true"></i>{{ p.live ? ui.liveBadge : ui.videoBadge }}</span><span class="cat">{{ tx(CAT[p.cat].short) }}</span><span class="st" v-if="p.st">{{ tx(ST[p.st]) }}</span></a>
 <div class="cbody"><div class="ctx">{{ tx(p.ctx) }}</div><h3>{{ tx(p.t) }}</h3><p>{{ tx(p.d) }}</p>
 <div class="tags"><button v-for="t in p.tech" :key="t" type="button" class="chip" :data-t="t" :aria-pressed="String(st.sel === t)">{{ tn(t) }}</button></div>
 <a class="more" :href="'#' + p.id" :data-open="p.id">{{ ui.open }} →</a></div></div>
@@ -291,6 +308,8 @@ html.seams .sqlq{display:block}
 @media(max-width:640px){.sk{grid-template-columns:minmax(0,1fr)}}
 .sk article{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--card);border-top:4px solid var(--c)}
 .sk h3{font-size:20px}
+.sk .proof{margin:-4px 0 2px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.sk .proof span{color:var(--c);font-weight:700}
 .meter{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.2em 30px;align-items:center;gap:10px;font-size:14px}
 .meter button{background:none;border:0;padding:6px 0;text-align:left;font:500 13.5px 'JetBrains Mono',monospace;color:var(--ink);min-height:32px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meter button[aria-pressed=true]{color:var(--hot)}
@@ -388,6 +407,7 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .pal .foot{padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 .det{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px)}
 .det .cover{height:220px}
+.det .cover .st{right:64px}
 .det .x{position:sticky;float:right;margin:12px 12px -56px 0;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#000000a0;color:#fff;font-size:22px;z-index:2}
 .det .db{padding:24px 26px 28px;display:flex;flex-direction:column;gap:12px}
 .det h3{font-size:clamp(26px,4vw,34px)}
@@ -498,7 +518,7 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
   nav,#menu,.more-t,.stack-act,#fx,#seams,.seamsBtn,.here,.sk .legend,.sqlq,.shbtn,.prompt,.off,.stack,.cta,.tabs,.filter,dialog,.toast,.head p,footer,.cbox button,.cover,.tlx,.card .more,.sk .meter span{display:none!important}
   :root{--bg:#fff;--alt:#fff;--ink:#000;--soft:#444;--line:#ccc;--card:#fff;--band:#fff;--band2:#fff;--bink:#000;--bsoft:#333;--chip:#fff;--chipk:#000}
   body{font-size:10px}.hero{background:#fff}
-  .hero .wrap{display:block;padding:0 0 6px}.hero h1{font-size:22px}.hero h1 em{color:#000}.avail{border:1px solid #999;margin-top:6px}.hero p.lead{font-size:11px;margin-top:6px}
+  .hero .wrap{display:block;padding:0 0 6px}.hero h1{font-size:22px}.hero h1 em{color:#000}.hero h1 .stk{font-size:10px;margin-top:3px;color:#333}.avail{border:1px solid #999;margin-top:6px}.hero p.lead{font-size:11px;margin-top:6px}
   .stats{display:flex;background:none;border:0}.stats div{padding:2px 10px 2px 0;border:0}.stats b{font-size:14px;display:inline}.stats span{margin-left:4px}
   section.blk,.contact{padding:8px 0}h2{font-size:15px}.contact h2{font-size:15px;max-width:none}.contact .lead{display:none}.head{margin-bottom:4px}
   .grid{grid-template-columns:1fr 1fr 1fr;gap:5px}.card,.card.big{grid-column:auto;break-inside:avoid;box-shadow:none;transform:none}
@@ -525,6 +545,7 @@ nav .me{min-height:44px}
   .det,.shd{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
   .det .cover{height:170px}
   .det .db,.shd .db{padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+  .det .lcap,.det .lctl{margin-inline:18px}
   .pal{width:calc(100vw - 16px);margin-top:8px}
   .pal ul{max-height:calc(100dvh - 170px)}
   .term-d{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:0}
